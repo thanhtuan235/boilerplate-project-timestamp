@@ -24,6 +24,34 @@ app.get("/api/hello", function (req, res) {
   res.json({greeting: 'hello API'});
 });
 
+// timestamp api
+app.get("/api/:date?", (req, res) => {
+  const time = req.params.date;
+  
+  // No input 
+  if(!time) {
+    const unixTime = (new Date()).getTime();  
+    const utcTime = (new Date()).toUTCString();
+
+    return res.json({
+      "unix" : unixTime,
+      "utc" : utcTime
+    })
+  }
+
+  const date = isNaN(time) ? new Date(time) : new Date(Number(time));
+
+  if (date.toString() === "Invalid Date") {
+    return res.json({ error: "Invalid Date" });
+  }
+
+  return res.json({
+    "unix" : date.getTime(),
+    "utc" : date.toUTCString()
+  })
+
+})
+
 
 
 // Listen on port set in environment variable or default to 3000
